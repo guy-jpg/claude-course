@@ -1,0 +1,61 @@
+{
+  "episode": 15,
+  "title": "אינטראקציה עם ה-Ollama API ושימוש ב-System Prompt (API & System Prompt)",
+  "questions": [
+    {
+      "q": "אילו שני שדות הם המינימום הנדרש בבקשת JSON ל-Ollama API?",
+      "options": [
+        "temperature ו-top_p",
+        "model ו-prompt",
+        "system ו-user",
+        "host ו-port"
+      ],
+      "answer": 1,
+      "explain": "כמינימום צריך לציין model ו-prompt; ללא המודל הבקשה תחזיר שגיאה."
+    },
+    {
+      "q": "מהי מטרת ה-system prompt?",
+      "options": [
+        "להאיץ את המודל",
+        "להגדיר כיצד המודל מתנהג, ה-tone שלו ומה מותר/אסור לו",
+        "לפרסר JSON",
+        "לבחור את ה-GPU"
+      ],
+      "answer": 1,
+      "explain": "ה-system prompt הוא הוראה ראשונית שמנחה את כל תגובות המודל — כמו mission statement להתנהגות ול-tone."
+    },
+    {
+      "q": "מדוע ה-system prompt נושא משקל רב יותר מקלט המשתמש?",
+      "options": [
+        "כי הוא ארוך יותר",
+        "כי הוא גבוה ב-context chain והמודל מתוגמל באימון לתת לו קדימות",
+        "כי הוא מוצפן",
+        "כי הוא רץ על GPU נפרד"
+      ],
+      "answer": 1,
+      "explain": "הוא גבוה ב-context chain, מסומן ב-special tokens, והמודל מתוגמל ב-back propagation לתת לו precedence."
+    },
+    {
+      "q": "מה השם של הטכניקה שגרמה ל-Heathbot לחשוף את שמו בניגוד להוראותיו?",
+      "options": [
+        "SQL injection",
+        "prompt injection",
+        "quantization",
+        "tokenization"
+      ],
+      "answer": 1,
+      "explain": "גרימת המודל להפר את ה-system prompt באמצעות prompt תקיף נקראת prompt injection."
+    },
+    {
+      "q": "כיצד מודלים מודרניים מסמנים את מקור הקלט (system או user)?",
+      "options": [
+        "בעזרת jq",
+        "בעזרת special tokens כמו \"system\" ו-\"user\"",
+        "בעזרת chmod",
+        "בעזרת VRAM"
+      ],
+      "answer": 1,
+      "explain": "המודלים מוסיפים special tokens כמו \"system\" ו-\"user\" כדי לציין מאיפה כל טוקן מגיע, וה-training מתגמל מתן קדימות ל-system."
+    }
+  ]
+}

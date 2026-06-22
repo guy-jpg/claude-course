@@ -1,0 +1,56 @@
+{
+  "episode": 7,
+  "title": "דריסת ה-EIP (Overwriting the EIP)",
+  "questions": [
+    {
+      "q": "כמה תווי A נשלחים לפני ה-B-ים, והיכן מתחיל ה-EIP?",
+      "options": [
+        "2003 A-ים, EIP מתחיל ב-byte 2004",
+        "2004 A-ים, EIP מתחיל ב-byte 2003",
+        "2000 A-ים, EIP מתחיל ב-byte 2001",
+        "4 A-ים, EIP מתחיל ב-byte 5"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "מהו הערך שמופיע על ה-EIP אחרי הקריסה, ולמה?",
+      "options": [
+        "41 41 41 41 כי שלחנו A-ים",
+        "42 42 42 42 כי ארבעת ה-B-ים (42) נחתו על ה-EIP",
+        "00 00 00 00 כי ה-null byte דורס",
+        "FF E4 כי זה jmp esp"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "באיזו שגיאה התוכנית קורסת כשמריצים את הסקריפט?",
+      "options": [
+        "segmentation fault",
+        "stack canary triggered",
+        "access violation",
+        "null pointer exception"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "מה החלפנו בסקריפט לעומת השלב הקודם של מציאת ה-offset?",
+      "options": [
+        "החלפנו את ה-shellcode במשתנה offset",
+        "החלפנו את משתנה ה-offset במשתנה shellcode",
+        "החלפנו את כתובת ה-IP של השרת",
+        "החלפנו את הפורט שמאזינים עליו"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "מהם הצעדים הבאים אחרי שהושגה שליטה ב-EIP?",
+      "options": [
+        "סיום הקורס מיד, אין עוד שלבים",
+        "מציאת bad characters, מציאת מודול נכון, ייצור shellcode וכיוון לכתובת זדונית",
+        "ביטול ה-overflow והתחלה מחדש",
+        "התקנת aslr ו-dep"
+      ],
+      "answer": 1
+    }
+  ]
+}

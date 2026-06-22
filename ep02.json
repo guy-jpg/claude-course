@@ -1,0 +1,61 @@
+{
+  "episode": 2,
+  "title": "הקמת ה-Lab: מכונת תקיפה, קורבן, Vulnserver ו-Immunity Debugger",
+  "questions": [
+    {
+      "q": "איזו מערכת הפעלה חייבת להיות במכונת הקורבן?",
+      "options": [
+        "linux",
+        "macOS",
+        "windows",
+        "freebsd"
+      ],
+      "answer": 2,
+      "explain": "מכונת הקורבן חייבת להיות מכונת windows (7 או חדש יותר)."
+    },
+    {
+      "q": "מהו vulnserver?",
+      "options": [
+        "debugger",
+        "השרת הפגיע שנתקוף",
+        "כלי לבניית payloads",
+        "מערכת הפעלה"
+      ],
+      "answer": 1,
+      "explain": "vulnserver הוא השרת הפגיע שנריץ על מכונת הקורבן ונתקוף."
+    },
+    {
+      "q": "מה immunity debugger מתקין יחד איתו?",
+      "options": [
+        "python 3.9",
+        "python 2.7",
+        "perl",
+        "ruby"
+      ],
+      "answer": 1,
+      "explain": "בהתקנת immunity debugger נדרשת התקנת python 2.7."
+    },
+    {
+      "q": "מדוע יש לכבות את windows defender?",
+      "options": [
+        "כדי להאיץ את המחשב",
+        "כי הוא חוסם את הרצת/הורדת vulnserver",
+        "כדי לחסוך סוללה",
+        "כדי לאפשר עדכונים"
+      ],
+      "answer": 1,
+      "explain": "windows defender יחסום את vulnserver אם תנסו להוריד או להריץ אותו."
+    },
+    {
+      "q": "באיזה כלי נשתמש לבניית ה-payloads שלנו?",
+      "options": [
+        "msfvenom",
+        "nmap",
+        "wireshark",
+        "burp suite"
+      ],
+      "answer": 0,
+      "explain": "נשתמש ב-msfvenom כדי לבנות payloads משלנו."
+    }
+  ]
+}

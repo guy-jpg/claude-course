@@ -1,0 +1,61 @@
+{
+  "episode": 14,
+  "title": "דרישות חומרה ואירוח LLMs מקומי עם Ollama (Self-Hosting)",
+  "questions": [
+    {
+      "q": "מהו הגורם המגביל העיקרי בהרצת LLM מקומית?",
+      "options": [
+        "מהירות הרשת",
+        "היכולת לטעון את המודל כולו ל-RAM",
+        "גרסת מערכת ההפעלה",
+        "גודל הדיסק הקשיח"
+      ],
+      "answer": 1,
+      "explain": "אם אי אפשר לטעון את כל המודל ל-RAM, אי אפשר להריץ אותו כלל — זה הגורם המגביל הגדול ביותר."
+    },
+    {
+      "q": "מהו אומדן הזיכרון הגס לכל מיליארד parameters?",
+      "options": [
+        "100MB",
+        "1GB",
+        "10GB",
+        "100GB"
+      ],
+      "answer": 1,
+      "explain": "אומדן גס טוב הוא כ-1GB לכל מיליארד parameters."
+    },
+    {
+      "q": "מהי quantization בהקשר של הרצת מודלים?",
+      "options": [
+        "דחיסת הדיסק הקשיח",
+        "שיטה להרצת חלק על GPU והעברת השאר ל-CPU",
+        "הצפנת המודל",
+        "האצת הרשת"
+      ],
+      "answer": 1,
+      "explain": "כשהמודל לא נכנס כולו ל-VRAM, quantization מאפשרת להריץ חלק עם ה-GPU ולהעביר את השאר ל-CPU."
+    },
+    {
+      "q": "מדוע ב-VM של הקורס המודל רץ ב-CPU only mode?",
+      "options": [
+        "כי אין מספיק RAM",
+        "כי לא הוגדר GPU pass through",
+        "כי המודל קטן מדי",
+        "כי Ollama לא תומך ב-GPU"
+      ],
+      "answer": 1,
+      "explain": "ללא הגדרת GPU pass through, ה-VM אינו יכול לגשת ל-GPU, ולכן Ollama רץ ב-CPU בלבד."
+    },
+    {
+      "q": "מה הפקודה להורצת מודל llama3.2 ב-Ollama?",
+      "options": [
+        "ollama start llama3.2",
+        "ollama run llama3.2",
+        "ollama exec llama3.2",
+        "ollama launch llama3.2"
+      ],
+      "answer": 1,
+      "explain": "הפקודה ollama run llama3.2 מורידה (בפעם הראשונה) ומריצה את המודל."
+    }
+  ]
+}

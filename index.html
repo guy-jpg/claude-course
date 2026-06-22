@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פלטפורמת הלמידה</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=DM+Mono:wght@400;500&family=Heebo:wght@300;400;500;600;700&display=swap');
+:root{--bg:#0e0c08;--surface:#16130c;--surface-2:#1d1911;--surface-3:#262017;--border:#332c1f;--border-2:#4a4030;--ink:#f2e7d2;--ink-2:#c2b69c;--muted:#8e836a;--accent:#cda35c;--ca:#cda35c;--green:#9aaf7e;--red:#cf8e7d;--code:#161208;--r1:8px;--r2:12px;--r3:14px;--serif:'Frank Ruhl Libre',Georgia,serif;--serif-latin:'Literata','Frank Ruhl Libre',Georgia,serif;--mono:'DM Mono',ui-monospace,Menlo,monospace;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'Heebo',-apple-system,'Segoe UI',Arial,sans-serif;font-weight:400;direction:rtl;line-height:1.75;background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+::selection{background:color-mix(in srgb,var(--ca) 28%,transparent)}
+.scrollprog{position:fixed;top:0;inset-inline:0;height:1px;z-index:40;pointer-events:none}
+.scrollprog>i{display:block;height:100%;width:0;background:var(--accent);opacity:.85}
+.topbar{display:flex;align-items:center;gap:16px;padding:20px 34px;background:var(--bg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:30}
+.topbar .brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--serif);font-weight:700;font-size:19px;color:var(--ink);cursor:pointer}
+.topbar .brand::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.topbar .crumb{color:var(--muted);font-size:13.5px}
+.topbar .spacer{flex:1}
+.topbar .gprog{font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.topbar .gbar{width:120px;height:2px;background:var(--border);overflow:hidden}
+.topbar .gbar>i{display:block;height:100%;background:var(--ca);transition:width .6s var(--ease)}
+.wrap{max-width:920px;margin:0 auto;padding:60px 28px 130px}
+h1{font-family:var(--serif);margin:.1em 0 .35em;font-weight:700;font-size:30px;line-height:1.18;color:var(--ink);text-wrap:balance}
+h2{font-family:var(--serif);color:var(--ink);font-weight:700;font-size:23px;margin:1.9em 0 .55em;line-height:1.25;text-wrap:balance}
+h3{text-wrap:balance}
+p{text-wrap:pretty}
+.muted{color:var(--muted)}
+/* ---- home / picker ---- */
+.home{margin-bottom:6px}
+.hero{font-size:clamp(36px,5.4vw,54px);font-weight:900;line-height:1.08;margin:0}
+.lead{color:var(--ink-2);font-size:17px;line-height:1.6;max-width:54ch;margin:16px 0 0}
+.kicker{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);direction:ltr;margin:0 0 18px}
+.courses{margin-top:46px;border-top:1px solid var(--border);counter-reset:c}
+.course{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:start;width:100%;text-align:start;font:inherit;color:inherit;background:none;border:none;border-bottom:1px solid var(--border);padding:32px 6px;cursor:pointer;counter-increment:c;transition:padding .4s var(--ease),background .4s var(--ease)}
+.course::before{content:counter(c,decimal-leading-zero);font-family:var(--mono);font-size:13px;color:var(--ca);opacity:.85;font-variant-numeric:tabular-nums;letter-spacing:.04em;padding-top:11px}
+.course:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--ca) 6%,transparent),transparent 65%);padding-inline-start:18px}
+.course .ckick{display:block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);direction:ltr;margin-bottom:9px}
+.course .ctitle{display:block;font-family:var(--serif-latin);font-size:28px;font-weight:600;line-height:1.12;color:var(--ink);letter-spacing:-.01em}
+.course .cdesc{display:block;color:var(--ink-2);font-size:14.5px;line-height:1.55;margin-top:8px;max-width:50ch}
+.course .cside{text-align:left;white-space:nowrap;padding-top:11px}
+.course .cnt{display:block;font-family:var(--mono);color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase;direction:ltr}
+.course .cpct{display:block;font-family:var(--mono);color:var(--ca);font-size:13px;font-weight:500;margin-top:7px;font-variant-numeric:tabular-nums}
+.course .prog{position:absolute;bottom:-1px;right:0;height:1px;width:0;background:var(--ca);transition:width .7s var(--ease)}
+.course .carrow{position:absolute;left:6px;bottom:34px;color:var(--ca);font-size:19px;opacity:0;transform:translateX(10px);transition:.4s var(--ease)}
+.course:hover .carrow{opacity:1;transform:none}
+.banner{display:flex;align-items:center;gap:22px;justify-content:center;margin:74px auto 0;max-width:560px}
+.banner::before,.banner::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--border-2))}
+.banner span{font-family:var(--serif);font-size:14px;letter-spacing:.16em;color:var(--ink-2);direction:ltr;text-transform:uppercase;white-space:nowrap}
+/* ---- course dashboard ---- */
+.back{display:inline-flex;align-items:center;gap:7px;cursor:pointer;color:var(--muted);font-size:13.5px;margin-bottom:24px;transition:color .2s}
+.back:hover{color:var(--ink)}
+.modcard{padding:30px 0 8px;border-top:1px solid var(--border)}
+.modcard:first-of-type{border-top:none;padding-top:14px}
+.mhead{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+.modcard h3{font-family:var(--serif);margin:0;font-size:20px;font-weight:700;color:var(--ink);white-space:nowrap}
+.bar{flex:1;height:2px;background:var(--border);overflow:hidden;min-width:60px}
+.bar>i{display:block;height:100%;background:var(--ca);transition:width .7s var(--ease)}
+.pct{font-size:12.5px;color:var(--muted);min-width:36px;text-align:left;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:2px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--border);border-radius:99px;padding:8px 15px;cursor:pointer;font-size:13px;color:var(--ink-2);transition:.22s var(--ease);outline:none}
+.chip:hover{border-color:var(--ca);color:var(--ink);background:color-mix(in srgb,var(--ca) 7%,transparent)}
+.chip:focus-visible{border-color:var(--ca);box-shadow:0 0 0 3px color-mix(in srgb,var(--ca) 26%,transparent)}
+.chip .n{color:var(--muted);font-variant-numeric:tabular-nums}
+.chip.done{border-color:color-mix(in srgb,var(--ca) 45%,var(--border));color:var(--ink)}
+.chip.done .n{color:var(--ca)}
+.chip .tick{color:var(--ca)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#1b1409;border:none;border-radius:99px;padding:10px 20px;font-size:14px;cursor:pointer;font-weight:600;transition:.2s var(--ease);outline:none}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 38%,transparent)}
+.btn.ghost{background:transparent;border:1px solid var(--border-2);color:var(--ink)}
+.btn.ghost:hover{filter:none;border-color:var(--ca)}
+.btn.green{background:transparent;border:1px solid color-mix(in srgb,var(--ca) 45%,var(--border-2));color:var(--ca);margin-top:14px}
+.btn.green:hover{filter:none;background:color-mix(in srgb,var(--ca) 10%,transparent)}
+.btn.sm{padding:8px 16px;font-size:13px}
+/* ---- episode ---- */
+.tabs{display:flex;gap:28px;flex-wrap:wrap;margin:28px 0 0;border-bottom:1px solid var(--border)}
+.tab{position:relative;padding:0 0 14px;cursor:pointer;color:var(--muted);font-weight:500;font-size:15px;background:none;border:none;transition:color .2s;outline:none}
+.tab:hover{color:var(--ink-2)}
+.tab.active{color:var(--ink)}
+.tab.active::after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--ca)}
+.tab:focus-visible{color:var(--ink)}
+.panel{padding:30px 0 0}
+.panel>*:first-child{margin-top:0}
+.panel p,.panel li{max-width:72ch}
+.panel table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14.5px}
+.panel th,.panel td{border-bottom:1px solid var(--border);padding:11px 14px;text-align:start;vertical-align:top}
+.panel th{color:var(--ca);font-weight:600;font-family:var(--serif);font-size:15px;border-bottom:1px solid var(--border-2)}
+code{background:var(--code);padding:2px 6px;border-radius:5px;font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.86em;direction:ltr;unicode-bidi:embed;display:inline-block;color:#d8cdb8}
+pre{background:var(--code);border:1px solid var(--border);border-radius:var(--r2);padding:17px 18px;overflow-x:auto;direction:ltr;text-align:left}
+pre code{background:none;padding:0;color:#d8cdb8}
+blockquote{margin:20px 0;padding:18px 22px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);color:var(--ink-2);font-family:var(--serif);font-size:16.5px;line-height:1.6}
+blockquote p{margin:.3em 0;max-width:none}
+hr{border:none;border-top:1px solid var(--border);margin:28px 0}
+.slide{min-height:340px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:32px 34px}
+.slide h2{margin-top:.2em}
+.slidenav{display:flex;align-items:center;justify-content:space-between;margin-top:18px;gap:12px}
+.dots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;flex:1}
+.dot{width:7px;height:7px;border-radius:99px;background:var(--border-2);cursor:pointer;transition:background .2s,transform .2s}
+.dot:hover{transform:scale(1.3)}
+.dot.on{background:var(--ca)}
+.step{display:flex;gap:13px;align-items:flex-start;padding:13px 15px;border:1px solid var(--border);border-radius:var(--r1);margin:9px 0;background:var(--surface);transition:border-color .2s}
+.step:hover{border-color:var(--border-2)}
+.step input{margin-top:3px;width:18px;height:18px;accent-color:var(--ca);flex-shrink:0;cursor:pointer}
+.step.done{opacity:.5}.step.done .cmd{text-decoration:line-through}
+.step .cmd{font-family:'SF Mono',Menlo,monospace;direction:ltr;text-align:left;background:var(--code);padding:3px 8px;border-radius:5px;display:inline-block;color:#d8cdb8}
+.step .note{color:var(--muted);font-size:13.5px;margin-top:5px}
+.q{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:20px 22px;margin:15px 0}
+.q .qt{font-family:var(--serif);font-weight:700;margin-bottom:15px;font-size:16.5px;color:var(--ink);line-height:1.4}
+.opt{display:block;padding:13px 16px;border:1px solid var(--border);border-radius:var(--r1);margin:9px 0;cursor:pointer;color:var(--ink-2);transition:border-color .15s,background .15s,color .15s;outline:none}
+.opt:hover{border-color:var(--ca);color:var(--ink)}
+.opt:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--ca) 24%,transparent)}
+.opt.sel{border-color:var(--ca);background:color-mix(in srgb,var(--ca) 11%,transparent);color:var(--ink)}
+.opt.correct{border-color:var(--green);background:color-mix(in srgb,var(--green) 13%,transparent);color:var(--ink)}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--ink)}
+.opt .mk{font-weight:700;margin-inline-start:6px}
+.explain{margin-top:11px;font-size:14px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--border);padding:12px 15px;border-radius:var(--r1);display:none}
+.explain.show{display:block}
+.scorebox{font-family:var(--serif);text-align:center;padding:24px;border-radius:var(--r2);margin:18px 0;font-size:20px;font-weight:700}
+.scorebox.pass{background:color-mix(in srgb,var(--green) 12%,transparent);border:1px solid var(--green);color:var(--ink)}
+.scorebox.fail{background:color-mix(in srgb,var(--red) 11%,transparent);border:1px solid var(--red);color:var(--ink)}
+.row{display:flex;gap:11px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.empty{color:var(--muted);text-align:center;padding:54px 20px;font-family:var(--serif);font-size:17px}
+@media(max-width:640px){
+  .wrap{padding:34px 18px 90px}.topbar{padding:15px 18px}.topbar .gbar,.topbar .gprog{display:none}
+  .course{grid-template-columns:auto 1fr;gap:16px;padding:24px 4px}
+  .course .cside{grid-column:2;text-align:start;padding-top:10px}
+  .course .ctitle{font-size:22px}.course .carrow{display:none}
+  .tabs{gap:20px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="scrollprog" aria-hidden="true"><i id="scrollprog"></i></div>
+<div class="topbar">
+  <span class="brand" onclick="location.hash='#/'">הלמידה שלי</span>
+  <span class="crumb" id="crumb"></span>
+  <span class="spacer"></span>
+  <span class="gprog" id="gprogtxt"></span>
+  <span class="gbar"><i id="gprogbar"></i></span>
+</div>
+<div class="wrap" id="app"></div>
+<script src="data.js"></script>
+<script>
+const C = window.COURSES;
+const LIST = C.list, D = C.data;
+const ACCENT = { mechanics:'#a892cc', kali:'#9aaf7e', ccie:'#86a3c6' };
+const GOLD = '#cda35c';
+const KICKER = { mechanics:'Physics — MIT 8.01x', kali:'Offensive Security', ccie:'Enterprise Networking' };
+function caccent(id){ return ACCENT[id] || GOLD; }
+function ckick(id){ return KICKER[id] || 'Course'; }
+const PASS = 0.6;
+const PKEY = "lms_progress_v1";
+function loadP(){ try{return JSON.parse(localStorage.getItem(PKEY))||{}}catch(e){return{}} }
+function saveP(){ localStorage.setItem(PKEY, JSON.stringify(P)); }
+let P = loadP();
+function cp(cid){ P[cid]=P[cid]||{ep:{},exam:{}}; P[cid].ep=P[cid].ep||{}; P[cid].exam=P[cid].exam||{}; return P[cid]; }
+function epRec(cid,n){ const c=cp(cid); c.ep[n]=c.ep[n]||{lab:[],quiz:null}; return c.ep[n]; }
+function epDone(cid,n){ const r=cp(cid).ep[n]; return !!(r&&r.quiz&&r.quiz.total&&r.quiz.best/r.quiz.total>=PASS); }
+function courseEps(cid){ return Object.keys(D[cid].episodes).map(Number).sort((a,b)=>a-b); }
+function courseQuizTotal(cid){ return courseEps(cid).filter(n=>(D[cid].episodes[n]||{}).quiz?.length).length; }
+function courseDone(cid){ return courseEps(cid).filter(n=>(D[cid].episodes[n]||{}).quiz?.length && epDone(cid,n)).length; }
+function esc(s){return (s+'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function shortTitle(cid,n){ return ((D[cid].episodes[n]||{}).title||'').replace(/^(פרק|שיעור|Lesson)\s*\d+\s*[—:\-]\s*/i,'').slice(0,46); }
+
+function setGlobalProg(cid){
+  const el=document.getElementById('gprogtxt'), bar=document.getElementById('gprogbar');
+  if(!cid){ el.textContent=''; bar.style.width='0%'; return; }
+  const t=courseQuizTotal(cid), d=courseDone(cid), pct=t?Math.round(100*d/t):0;
+  el.textContent=`${d}/${t} · ${pct}%`; bar.style.width=pct+'%';
+}
+
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setAccent(cid){ document.documentElement.style.setProperty('--ca', cid?caccent(cid):GOLD); }
+function countUp(el,to,suf){ const dur=800,s=performance.now(); (function f(t){ const p=Math.min(1,(t-s)/dur),e=1-Math.pow(1-p,3); el.textContent=Math.round(e*to)+suf; if(p<1)requestAnimationFrame(f); })(s); }
+function animateIn(){
+  const root=document.getElementById('app');
+  root.querySelectorAll('[data-w]').forEach(el=>{ const w=el.getAttribute('data-w'); if(RM){el.style.width=w;return;} el.style.width='0%'; requestAnimationFrame(()=>requestAnimationFrame(()=>{ el.style.width=w; })); });
+  root.querySelectorAll('[data-count]').forEach(el=>{ const to=+el.getAttribute('data-count'),suf=el.getAttribute('data-suffix')||''; if(RM){el.textContent=to+suf;return;} countUp(el,to,suf); });
+  if(RM) return;
+  const items=[...root.querySelectorAll('[data-anim]')];
+  items.forEach((el,i)=>{ el.style.opacity='0'; el.style.transform='translateY(18px)'; el.style.transitionDelay=Math.min(i*70,600)+'ms'; });
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ items.forEach(el=>{ el.style.transition='opacity .6s var(--ease),transform .6s var(--ease)'; el.style.opacity=''; el.style.transform=''; }); }));
+}
+function render(){
+  const h=location.hash||'#/';
+  let m;
+  if((m=h.match(/^#\/c\/([^\/]+)\/ep\/(\d+)/))) viewEpisode(m[1],parseInt(m[2]));
+  else if((m=h.match(/^#\/c\/([^\/]+)\/exam\/(\d+)/))) viewExam(m[1],parseInt(m[2]));
+  else if((m=h.match(/^#\/c\/([^\/]+)/))) viewCourse(m[1]);
+  else viewPicker();
+  window.scrollTo(0,0);
+  animateIn();
+}
+window.addEventListener('hashchange', render);
+
+// ---- course picker (home) ----
+function viewPicker(){
+  document.getElementById('crumb').textContent='';
+  setGlobalProg(null);
+  setAccent(null);
+  let html=`<header class="home" data-anim>
+    <p class="kicker">Curated Learning · ${LIST.length} Courses</p>
+    <h1 class="hero">פלטפורמת הלמידה</h1>
+    <p class="lead">אוסף קורסים נבחרים. כל קורס בנוי במלואו — שיעורים, מצגות, תרגול ובחינות.</p>
+  </header><div class="courses">`;
+  for(const co of LIST){
+    const t=courseQuizTotal(co.id), d=courseDone(co.id), pct=t?Math.round(100*d/t):0;
+    html+=`<button class="course" data-anim onclick="location.hash='#/c/${co.id}'">
+      <span class="cbody"><span class="ckick">${esc(ckick(co.id))}</span><span class="ctitle">${esc(co.name)}</span><span class="cdesc">${esc(co.desc||'')}</span></span>
+      <span class="cside"><span class="cnt">${co.count} Lessons · ${co.quizzed} Quizzes</span><span class="cpct" data-count="${pct}" data-suffix="%">0%</span></span>
+      <span class="prog" data-w="${pct}%"></span>
+      <span class="carrow">←</span>
+    </button>`;
+  }
+  html+=`</div><div class="banner" data-anim><span>Learning Courses &amp; Placement</span></div>`;
+  document.getElementById('app').innerHTML=html;
+}
+
+// ---- course dashboard ----
+function viewCourse(cid){
+  const co=LIST.find(c=>c.id===cid); if(!co){ viewPicker(); return; }
+  document.getElementById('crumb').textContent='› '+co.name;
+  setGlobalProg(cid);
+  setAccent(cid);
+  let html=`<div class="back" onclick="location.hash='#/'">← כל הקורסים</div>
+    <h1 data-anim>${esc(co.name)}</h1><p class="muted" data-anim>${esc(co.desc||'')}</p>`;
+  for(const mod of D[cid].modules){
+    const eps=mod.eps.filter(n=>D[cid].episodes[n]);
+    if(!eps.length) continue;
+    const done=eps.filter(n=>epDone(cid,n)).length, pct=Math.round(100*done/eps.length);
+    const ex=cp(cid).exam[mod.id];
+    html+=`<div class="modcard" data-anim><div class="mhead">
+      <h3>${esc(mod.name)}</h3>
+      <span class="bar"><i data-w="${pct}%" style="width:0%"></i></span><span class="pct" data-count="${pct}" data-suffix="%">0%</span></div>
+      <div class="chips">`;
+    for(const n of eps){
+      const dn=epDone(cid,n);
+      html+=`<span class="chip ${dn?'done':''}" onclick="location.hash='#/c/${cid}/ep/${n}'"><span class="n">${n}</span> ${esc(shortTitle(cid,n))} ${dn?'<span class="tick">✓</span>':''}</span>`;
+    }
+    html+=`</div><div><button class="btn green sm" onclick="location.hash='#/c/${cid}/exam/${mod.id}'">בחינת מודול ${ex?`· ${ex.best}/${ex.total}`:''}</button></div></div>`;
+  }
+  document.getElementById('app').innerHTML=html;
+}
+
+// ---- episode ----
+let curTab='lesson';
+function viewEpisode(cid,n){
+  const ep=D[cid].episodes[n];
+  document.getElementById('crumb').textContent='› '+(LIST.find(c=>c.id===cid)||{}).name+' › פרק '+n;
+  setGlobalProg(cid);
+  setAccent(cid);
+  if(!ep){ document.getElementById('app').innerHTML='<p class="empty">פרק לא נמצא</p>'; return; }
+  const tabs=[['lesson','שיעור'],['slides','מצגת'],['lab','תרגול'],['quiz','בוחן']];
+  document.getElementById('app').innerHTML=`<div class="back" onclick="location.hash='#/c/${cid}'">← חזרה לקורס</div>
+    <h1 data-anim>${esc(ep.title)}</h1><div class="tabs" data-anim>`+
+    tabs.map(([k,l])=>`<span class="tab ${curTab===k?'active':''}" onclick="setTab('${k}','${cid}',${n})">${l}</span>`).join('')+
+    `</div><div class="panel" id="tabbody" data-anim></div>`;
+  renderTab(cid,n);
+}
+function setTab(k,cid,n){ curTab=k; viewEpisode(cid,n); }
+function renderTab(cid,n){
+  const ep=D[cid].episodes[n], body=document.getElementById('tabbody');
+  if(curTab==='lesson') body.innerHTML=ep.fullHtml;
+  else if(curTab==='slides') renderSlides(cid,n,body);
+  else if(curTab==='lab') renderLab(cid,n,body);
+  else if(curTab==='quiz') renderQuiz(cid,n,body);
+}
+let slideIdx=0;
+function renderSlides(cid,n,body){
+  const sl=D[cid].episodes[n].slides; slideIdx=Math.min(slideIdx,sl.length-1)||0;
+  function draw(){
+    body.innerHTML=`<div class="slide">${sl[slideIdx].html}</div>
+    <div class="slidenav"><button class="btn ghost" onclick="window._sprev()">→ הקודם</button>
+    <div class="dots">${sl.map((s,i)=>`<span class="dot ${i===slideIdx?'on':''}" onclick="window._sgo(${i})" title="${esc(s.title)}"></span>`).join('')}</div>
+    <button class="btn" onclick="window._snext()">הבא ←</button></div>
+    <p class="muted" style="text-align:center">שקופית ${slideIdx+1}/${sl.length} · ${esc(sl[slideIdx].title)}</p>`;
+  }
+  window._sprev=()=>{ if(slideIdx>0){slideIdx--;draw();} };
+  window._snext=()=>{ if(slideIdx<sl.length-1){slideIdx++;draw();} };
+  window._sgo=(i)=>{ slideIdx=i; draw(); };
+  draw();
+}
+document.addEventListener('keydown',e=>{
+  if(curTab!=='slides') return;
+  if(e.key==='ArrowLeft'&&window._snext) window._snext();
+  if(e.key==='ArrowRight'&&window._sprev) window._sprev();
+});
+function renderLab(cid,n,body){
+  const steps=D[cid].episodes[n].labSteps, rec=epRec(cid,n);
+  if(!steps.length){ body.innerHTML='<p class="empty">לפרק זה אין צעדי תרגול ממוקדים — ראה טאב שיעור.</p>'; return; }
+  rec.lab=rec.lab||[];
+  function draw(){
+    const dn=rec.lab.filter(Boolean).length;
+    body.innerHTML=`<p class="muted">סמן כל צעד שביצעת. (${dn}/${steps.length})</p>
+      <div class="row"><button class="btn ghost sm" onclick="window._laball(true)">סמן הכל</button>
+      <button class="btn ghost sm" onclick="window._laball(false)">נקה</button></div>`+
+      steps.map((s,i)=>`<label class="step ${rec.lab[i]?'done':''}"><input type="checkbox" ${rec.lab[i]?'checked':''} onchange="window._labtog(${i})">
+      <div><span class="cmd">${esc(s.code)}</span>${s.note?`<div class="note">${esc(s.note)}</div>`:''}</div></label>`).join('');
+  }
+  window._labtog=(i)=>{ rec.lab[i]=!rec.lab[i]; saveP(); draw(); };
+  window._laball=(v)=>{ rec.lab=steps.map(()=>v); saveP(); draw(); };
+  draw();
+}
+function runQuiz(container,questions,onDone){
+  const answers=new Array(questions.length).fill(null); let submitted=false;
+  function draw(){
+    let html=questions.map((q,qi)=>`<div class="q"><div class="qt">${qi+1}. ${esc(q.q)}</div>`+
+      q.options.map((o,oi)=>{
+        let cls='opt',mk='';
+        if(!submitted&&answers[qi]===oi) cls+=' sel';
+        if(submitted){ if(oi===q.answer){cls+=' correct';mk='✓';} else if(answers[qi]===oi){cls+=' wrong';mk='✗';} }
+        return `<label class="${cls}" onclick="${submitted?'':`window._pick(${qi},${oi})`}"><span class="mk">${mk}</span>${esc(o)}</label>`;
+      }).join('')+`<div class="explain ${submitted?'show':''}">${esc(q.explain||'')}</div></div>`).join('');
+    if(!submitted) html+=`<div class="row"><button class="btn" onclick="window._submit()">בדוק תשובות</button><span class="muted" id="answered"></span></div>`;
+    container.innerHTML=html;
+    if(!submitted){ const a=answers.filter(x=>x!==null).length; document.getElementById('answered').textContent=`${a}/${questions.length} נענו`; }
+  }
+  window._pick=(qi,oi)=>{ answers[qi]=oi; draw(); };
+  window._submit=()=>{
+    const un=answers.filter(x=>x===null).length;
+    if(un&&!confirm(`נשארו ${un} שאלות לא ענויות. לבדוק בכל זאת?`)) return;
+    submitted=true;
+    const score=answers.filter((a,i)=>a===questions[i].answer).length;
+    draw();
+    const pct=Math.round(100*score/questions.length), pass=score/questions.length>=PASS;
+    const box=document.createElement('div'); box.className='scorebox '+(pass?'pass':'fail');
+    box.innerHTML=`${pass?'עברת':'כדאי לחזור'} · ציון ${score}/${questions.length} (${pct}%)`;
+    container.prepend(box);
+    const rb=document.createElement('div'); rb.className='row';
+    rb.innerHTML=`<button class="btn ghost" onclick="window._retry()">נסה שוב</button>`;
+    container.appendChild(rb);
+    window._retry=()=>{ submitted=false; answers.fill(null); draw(); };
+    onDone&&onDone(score,questions.length);
+  };
+  draw();
+}
+function renderQuiz(cid,n,body){
+  const q=D[cid].episodes[n].quiz;
+  if(!q||!q.length){ body.innerHTML='<p class="empty">הבוחן לפרק זה עדיין לא מוכן.</p>'; return; }
+  const rec=epRec(cid,n);
+  body.innerHTML=(rec.quiz?`<p class="muted">תוצאה קודמת: ${rec.quiz.best}/${rec.quiz.total}</p>`:'')+'<div id="qbox"></div>';
+  runQuiz(document.getElementById('qbox'),q,(s,t)=>{ rec.quiz={best:Math.max(s,rec.quiz?rec.quiz.best:0),total:t,last:s}; saveP(); setGlobalProg(cid); });
+}
+function viewExam(cid,modId){
+  const mod=D[cid].modules.find(m=>m.id===modId), app=document.getElementById('app');
+  document.getElementById('crumb').textContent='› '+(LIST.find(c=>c.id===cid)||{}).name+' › בחינה';
+  setAccent(cid);
+  if(!mod){ app.innerHTML='<p class="empty">מודול לא נמצא</p>'; return; }
+  let pool=[];
+  for(const n of mod.eps){ const e=D[cid].episodes[n]; if(e&&e.quiz) e.quiz.forEach(q=>pool.push(q)); }
+  if(!pool.length){ app.innerHTML=`<div class="back" onclick="location.hash='#/c/${cid}'">← קורס</div><p class="empty">אין עדיין בוחנים במודול זה.</p>`; return; }
+  pool=shuffle(pool.slice()); const qs=pool.slice(0,Math.min(12,pool.length));
+  app.innerHTML=`<div class="back" onclick="location.hash='#/c/${cid}'">← חזרה לקורס</div>
+    <h1 data-anim>בחינת מודול · ${esc(mod.name)}</h1><p class="muted" data-anim>${qs.length} שאלות מכלל פרקי המודול. עובר = 60%.</p><div id="exbox" data-anim></div>`;
+  runQuiz(document.getElementById('exbox'),qs,(s,t)=>{ const c=cp(cid).exam[modId]; cp(cid).exam[modId]={best:Math.max(s,c?c.best:0),total:t,last:s}; saveP(); });
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+(function(){ const sp=document.getElementById('scrollprog'); if(!sp)return; addEventListener('scroll',()=>{ const d=document.documentElement,mx=d.scrollHeight-d.clientHeight; sp.style.width=(mx>0?d.scrollTop/mx*100:0)+'%'; },{passive:true}); })();
+render();
+</script>
+</body>
+</html>

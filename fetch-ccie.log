@@ -1,0 +1,12 @@
+index:       65 videos
+FETCH ep01: CCIE Enterprise Infrastructure Lesson 1 - VLANs and Switching Topics
+  OK ep01 (   13339 words)
+FETCH ep02: CCIE Enterprise Infrastructure Lesson 2 - VLAN Trunking Protocol
+  OK ep02 (   10823 words)
+FETCH ep03: CCIE Enterprise Infrastructure Lesson 3: VLAN Trunking Protocol Version 3
+  OK ep03 (    8929 words)
+FETCH ep04: CCIE Enterprise Infrastructure Lesson 4 - Etherchannel
+  OK ep04 (   12271 words)
+FETCH ep05: CCIE Enterprise Infrastructure Lesson 5 - Layer 2 Etherchannel Configuration
+  OK ep05 (    9657 words)
+=== DONE ccie: 5 fetched, 0 skipped, 0 failed ===

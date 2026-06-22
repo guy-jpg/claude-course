@@ -1,0 +1,13 @@
+01	ncBblM920jw	ברוכים הבאים ל-Buffer Overflows Made Easy
+02	ncBblM920jw	הקמת ה-Lab: מכונת תקיפה, קורבן, Vulnserver ו-Immunity Debugger
+03	ncBblM920jw	אנטומיית הזיכרון, ה-Stack וששת שלבי ה-Buffer Overflow
+04	ncBblM920jw	Spiking: איתור הפקודה הפגיעה ב-Vulnserver
+05	ncBblM920jw	Fuzzing: תקיפת פקודת TRUN בסקריפט Python
+06	ncBblM920jw	Finding the Offset: איתור מיקום ה-EIP
+07	ncBblM920jw	דריסת ה-EIP (Overwriting the EIP)
+08	ncBblM920jw	מציאת Bad Characters
+09	ncBblM920jw	מציאת המודול הנכון
+10	ncBblM920jw	יצירת Shellcode והשגת Root
+11	ncBblM920jw	Python 3, אוטומציה עם Mona ועוד
+12	ncBblM920jw	TryHackMe Brainstorm: הדגמה מלאה
+13	ncBblM920jw	השלמת ה-Exploit: Bad Chars, JMP ESP, Shellcode ופריצת Brainstorm

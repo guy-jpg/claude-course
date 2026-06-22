@@ -1,0 +1,56 @@
+{
+  "episode": 11,
+  "title": "Python 3, אוטומציה עם Mona ועוד",
+  "questions": [
+    {
+      "q": "מהו אחד ההבדלים המרכזיים בסקריפט Python 3 לעומת Python 2?",
+      "options": [
+        "אין צורך ב-shebang",
+        "print חייב סוגריים והשליחה דורשת byte encoding",
+        "ה-offset משתנה ל-5000",
+        "אסור להשתמש ב-Mona"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "איזו פקודת Mona מגדירה את תיקיית העבודה?",
+      "options": [
+        "!mona bytearray",
+        "!mona compare",
+        "!mona config -set workingfolder c:\\mona",
+        "!mona jmp -r esp"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "אילו תווים גרועים מצאה פקודת mona compare?",
+      "options": [
+        "רק 00",
+        "00 ו-80 (אפשרי)",
+        "00 ו-0a",
+        "ff ו-e4"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "איזו פקודת Mona מאתרת את כתובת ה-jump ב-essfunc.dll?",
+      "options": [
+        "!mona modules",
+        "!mona jmp -r esp -m essfunc.dll",
+        "!mona bytearray -cpb",
+        "!mona config"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "מה עושים אם ה-payload encode לא עובד כראוי ב-Python 3?",
+      "options": [
+        "חוזרים ל-Python 2",
+        "מבצעים byte encoding ידני עם b לפני כל שורה",
+        "מסירים את ה-NOPs",
+        "משנים את ה-offset"
+      ],
+      "answer": 1
+    }
+  ]
+}

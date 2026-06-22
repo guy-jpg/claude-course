@@ -1,0 +1,61 @@
+{
+  "episode": 1,
+  "title": "ברוכים הבאים ל-Buffer Overflows Made Easy",
+  "questions": [
+    {
+      "q": "במה מתמקד הקורס Buffer Overflows Made Easy?",
+      "options": [
+        "heap based overflows",
+        "stack based buffer overflows",
+        "format string attacks",
+        "SQL injection"
+      ],
+      "answer": 1,
+      "explain": "מצוין שזהו מבוא נהדר ל-stack based buffer overflows."
+    },
+    {
+      "q": "אילו גרסאות python כוללת גרסת הקורס הזו?",
+      "options": [
+        "python 2 בלבד",
+        "python 3 בלבד",
+        "python 2 ו-python 3",
+        "ללא python"
+      ],
+      "answer": 2,
+      "explain": "הגרסה הוצאה כי יש בה גם python 2 וגם python 3."
+    },
+    {
+      "q": "מה יתבצע בסוף הקורס?",
+      "options": [
+        "מבחן תיאורטי",
+        "walkthrough של מכונה ב-try hackme עם buffer overflows",
+        "התקנת שרת web",
+        "כתיבת מסמך"
+      ],
+      "answer": 1,
+      "explain": "בסוף ניכנס ל-try hackme ונעשה walkthrough של מכונה עם buffer overflows."
+    },
+    {
+      "q": "מהו היעד הסופי בפריצת המכונה?",
+      "options": [
+        "קבלת reverse shell",
+        "מחיקת קבצים",
+        "הצפנת הדיסק",
+        "שינוי הסיסמה"
+      ],
+      "answer": 0,
+      "explain": "המטרה היא לפרוץ מכונה אמיתית ולקבל עליה reverse shell."
+    },
+    {
+      "q": "מאיזה חלק של הקורס מהווה פרק זה?",
+      "options": [
+        "חלק הרשת",
+        "חלק פיתוח ה-exploit (exploit development)",
+        "חלק ה-web",
+        "חלק ההנדסה החברתית"
+      ],
+      "answer": 1,
+      "explain": "נאמר \"ברוכים הבאים לחלק פיתוח ה-exploit של הקורס\"."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "episode": 3,
+  "title": "אנטומיית הזיכרון, ה-Stack וששת שלבי ה-Buffer Overflow",
+  "questions": [
+    {
+      "q": "על איזה חלק של הזיכרון מתמקד השיעור?",
+      "options": [
+        "kernel",
+        "text",
+        "stack",
+        "heap"
+      ],
+      "answer": 2,
+      "explain": "ההתמקדות היא ב-stack, שבו נמצאים ה-registers שאנחנו עובדים איתם."
+    },
+    {
+      "q": "מהו ה-eip?",
+      "options": [
+        "מקום אחסון התווים",
+        "pointer address / return address",
+        "register בתחתית ה-stack",
+        "אזור ה-read-only code"
+      ],
+      "answer": 1,
+      "explain": "ה-eip הוא pointer address או return address — מה שמאפשר להפנות הוראות זדוניות."
+    },
+    {
+      "q": "מה קורה ב-buffer overflow attack?",
+      "options": [
+        "התווים נעצרים לפני ה-ebp",
+        "מציפים את ה-buffer space וחוצים את ה-ebp אל ה-eip",
+        "המחשב נכבה",
+        "ה-kernel נמחק"
+      ],
+      "answer": 1,
+      "explain": "ב-overflow מציפים את ה-buffer space, מגיעים מעבר ל-ebp ואל ה-eip."
+    },
+    {
+      "q": "מהו השלב הראשון בביצוע buffer overflow?",
+      "options": [
+        "generating shellcode",
+        "spiking",
+        "fuzzing",
+        "finding the offset"
+      ],
+      "answer": 1,
+      "explain": "השלב הראשון הוא spiking — מציאת חלק פגיע של התוכנית."
+    },
+    {
+      "q": "לשם מה משמש ה-offset?",
+      "options": [
+        "לכבות את windows defender",
+        "לכתוב על ה-eip (pointer address)",
+        "להתקין python",
+        "ליצור vm"
+      ],
+      "answer": 1,
+      "explain": "מוצאים את ה-offset ומשתמשים בו כדי לכתוב על ה-eip, אותה כתובת pointer."
+    }
+  ]
+}

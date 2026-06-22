@@ -1,0 +1,56 @@
+{
+  "episode": 12,
+  "title": "TryHackMe Brainstorm: הדגמה מלאה",
+  "questions": [
+    {
+      "q": "אילו פורטים נמצאו בסריקת nmap על Brainstorm?",
+      "options": [
+        "80, 443, 22",
+        "21, 3389, 9999",
+        "21, 80, 4444",
+        "9999 בלבד"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "מדוע משתמשים במצב binary בהורדת הקבצים מ-FTP?",
+      "options": [
+        "כי הוא מהיר יותר תמיד",
+        "כי ascii לפעמים הורס קבצים בהעברה",
+        "כי FTP לא תומך ב-ascii",
+        "כי immunity דורש זאת"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "מהו ה-offset שנמצא ל-EIP בחדר Brainstorm?",
+      "options": [
+        "2003",
+        "2012",
+        "5000",
+        "4444"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "איך בודקים שליטה ב-EIP לאחר מציאת ה-offset?",
+      "options": [
+        "שולחים 5000 A-ים",
+        "שולחים 2012 A-ים ואז 4 B-ים",
+        "מריצים msf-pattern-create שוב",
+        "מתחברים ב-RDP"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "מה מייצגים AF_INET ו-SOCK_STREAM בסקריפט ה-socket?",
+      "options": [
+        "שם המשתמש והסיסמה",
+        "IPv4 והפורט (סוג ה-stream)",
+        "כתובת ה-EIP וה-offset",
+        "Defender וחומת האש"
+      ],
+      "answer": 1
+    }
+  ]
+}

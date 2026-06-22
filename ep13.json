@@ -1,0 +1,61 @@
+{
+  "episode": 13,
+  "title": "השלמת ה-Exploit: Bad Chars, JMP ESP, Shellcode ופריצת Brainstorm",
+  "questions": [
+    {
+      "q": "באיזה ערך נדרס ה-EIP כשאישרו שיש שליטה מלאה עליו?",
+      "options": [
+        "41414141",
+        "42424242",
+        "625014df",
+        "90909090"
+      ],
+      "answer": 1,
+      "explain": "ה-EIP נדרס ב-42424242 — ארבעה בייטים של האות B — מה שמאשר שליטה מלאה ב-EIP."
+    },
+    {
+      "q": "מהו ה-bad character היחיד שנמצא בתהליך?",
+      "options": [
+        "\\x0a",
+        "\\x0d",
+        "\\x00",
+        "\\xff"
+      ],
+      "answer": 2,
+      "explain": "לאחר שליחת כל הבייטים והשוואת ה-dump לרשימה, ה-bad character היחיד היה ה-\\x00, שגם נשמר בחוץ מלכתחילה כי הוא בעייתי כברירת מחדל."
+    },
+    {
+      "q": "מדוע נבחר ess func.dll כמודול היעד עם Mona?",
+      "options": [
+        "כי הוא היחיד עם ASLR מופעל",
+        "כי mona modules הראה false להגנות וה-dll היה זמין מעבר ל-executable",
+        "כי הוא הגדול ביותר בזיכרון",
+        "כי הוא נטען בכתובת קבועה עם DEP"
+      ],
+      "answer": 1,
+      "explain": "mona modules חיפש false ב-ASLR/SafeSEH/DEP. שתי תוצאות התאימו — ה-executable וה-dll — ומכיוון שה-dll היה זמין, כיוונו אליו."
+    },
+    {
+      "q": "כיצד נכתבה כתובת ה-JMP ESP 625014df בתוך ה-payload?",
+      "options": [
+        "625014df כמו שהיא",
+        "\\x62\\x50\\x14\\xdf",
+        "\\xdf\\x14\\x50\\x62",
+        "df5014 62 בלבד"
+      ],
+      "answer": 2,
+      "explain": "הכתובת נכתבה הפוך (little endian): \\xdf\\x14\\x50\\x62, כדי שתידרס נכון ב-EIP ותקפוץ אל ה-shellcode."
+    },
+    {
+      "q": "מדוע נבחר payload בארכיטקטורת x86 ב-msfvenom?",
+      "options": [
+        "כי x86 תמיד קטן יותר",
+        "כי התוכנית שתוקפים היא בארכיטקטורת x86 ולא x64",
+        "כי x86 עוקף DEP",
+        "כי netcat תומך רק ב-x86"
+      ],
+      "answer": 1,
+      "explain": "נבחר windows shell reverse tcp בגרסת x86 כי התוכנית הנתקפת היא ארכיטקטורת x86, ולכן נדרש payload תואם x86."
+    }
+  ]
+}
